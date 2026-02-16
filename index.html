@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whack-a-Mole - Golpea al Topo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Pantalla de Inicio -->
+    <div class="container" id="startScreen">
+        <h1>🔨 Golpea al Topo 🔨</h1>
+        <p class="subtitle">Prepárate para el desafío</p>
+        
+        <div class="setup-form">
+            <!-- Nombre del Jugador -->
+            <div class="form-group">
+                <label for="playerName">👤 Tu Nombre:</label>
+                <input 
+                    type="text" 
+                    id="playerName" 
+                    placeholder="Ingresa tu nombre"
+                    maxlength="20"
+                >
+            </div>
+
+            <!-- Dificultad -->
+            <div class="form-group">
+                <label for="difficulty">⚡ Dificultad:</label>
+                <select id="difficulty">
+                    <option value="easy">Fácil (Más tiempo entre topos)</option>
+                    <option value="medium" selected>Normal (Velocidad estándar)</option>
+                    <option value="hard">Difícil (Topos rápidos)</option>
+                </select>
+            </div>
+
+            <!-- Complejidad (Grid) -->
+            <div class="form-group">
+                <label for="complexity">🎯 Complejidad:</label>
+                <select id="complexity">
+                    <option value="3x3">3x3 (9 cuadros - Fácil de rastrear)</option>
+                    <option value="4x4" selected>4x4 (16 cuadros - Estándar)</option>
+                    <option value="5x5">5x5 (25 cuadros - Desafiante)</option>
+                </select>
+            </div>
+
+            <!-- Botón Iniciar -->
+            <button class="btn-play" id="playBtn">¡Vamos a Jugar!</button>
+        </div>
+
+        <!-- Controles de Sonido -->
+        <div class="sound-toggle">
+            <label>
+                <input type="checkbox" id="soundToggle" checked>
+                🔊 Sonidos activados
+            </label>
+        </div>
+    </div>
+
+    <!-- Pantalla del Juego -->
+    <div class="container hidden" id="gameScreen">
+        <div class="game-header">
+            <h1>🔨 Golpea al Topo 🔨</h1>
+            <div class="player-info">Jugador: <span id="playerDisplay">Anónimo</span></div>
+        </div>
+        
+        <div class="difficulty-info">
+            <span id="difficultyDisplay"></span> | <span id="complexityDisplay"></span>
+        </div>
+
+        <!-- Pantalla LED estilo Arcade -->
+        <div class="arcade-display">
+            <div class="led-panel">
+                <div class="led-item">
+                    <span class="led-label">SCORE</span>
+                    <div class="led-screen" id="scoreScreen">000</div>
+                </div>
+                <div class="led-separator">|</div>
+                <div class="led-item">
+                    <span class="led-label">TIME</span>
+                    <div class="led-screen" id="timeScreen">30</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tablero del juego - Agujeros (Grid Dinámico) -->
+        <div class="game-board-container">
+            <div class="game-board" id="gameBoard"></div>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-restart" id="restartBtn">Reiniciar</button>
+            <button class="btn-menu" id="menuBtn">Volver al Menú</button>
+        </div>
+
+        <div class="game-status" id="gameStatus"></div>
+    </div>
+
+    <!-- Modal de Game Over -->
+    <div class="modal hidden" id="gameOverModal">
+        <div class="modal-content">
+            <h2>🎮 ¡Juego Terminado!</h2>
+            <div class="result">
+                <p>Jugador: <strong id="finalPlayer"></strong></p>
+                <p>Puntuación Final: <strong id="finalScore"></strong></p>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn-play" id="playAgainBtn">Jugar de Nuevo</button>
+                <button class="btn-menu" id="menuBtn2">Volver al Menú</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
